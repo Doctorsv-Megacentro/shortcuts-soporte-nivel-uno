@@ -3563,13 +3563,16 @@
      No los pegues aquí a mano: edita el archivo de cada uno. */
   const MARCADOR = __MARCADORES__;
 
+  /* Los marcadores van incrustados como código, no como texto: nada de eval.
+     WhatsApp Web, SDP y claude.ai bloquean eval por política de seguridad (CSP),
+     así que evaluar una cadena hace que el panel no abra en esas páginas. */
   const correrMarcador = (clave, etiqueta) => {
-    const codigo = MARCADOR[clave];
-    if (!codigo) return ft("No encontré el código de " + etiqueta);
-    if (!i.min) xt();
+    const marcador = MARCADOR[clave];
+    if (typeof marcador !== "function") return ft("No encontré el marcador de " + etiqueta);
+    if (!i.min) xt();   /* se aparta: cada marcador dibuja su propia ventana */
     setTimeout(() => {
       try {
-        (0, window.eval)(codigo);
+        marcador();
       } catch (e) {
         ft(etiqueta + ": " + (e && e.message || e));
       }

@@ -5,26 +5,52 @@ Cosas que conviene saber antes de tocar el código. Casi todas se aprendieron ro
 ## El marcador y su largo
 
 Un favorito guarda el código en su URL, y Chrome la corta si se pasa de largo. Con los cuatro
-marcadores sueltos incrustados, el panel llegó a **325.000 caracteres** y dejó de abrir.
+marcadores sueltos incrustados, el panel llegó a **325.000 caracteres** y dejó de abrir. Con
+**244.383** sí abría. El tope del compilador es **244.000** y hoy el marcador pesa **240.677**.
 
-Por eso lo que se instala va **comprimido**: `build/construir.mjs` minifica el panel, lo pasa
-por `deflate` y lo guarda en base64url dentro de un cargador de unas pocas líneas. El navegador
-lo descomprime con `DecompressionStream` y lo ejecuta. Queda en unos **97.000 caracteres**, 70 %
-menos.
+### Nada de eval
 
-Dos detalles del cargador:
+El primer intento fue comprimir: guardar el panel en base64 y descomprimirlo al abrirlo. Compila,
+pesa 70 % menos… y **no sirve**. WhatsApp Web, SDP y claude.ai prohíben evaluar texto como código
+(política de seguridad del navegador, `unsafe-eval`), justo las tres páginas donde se usa:
 
-- **Cerrar no descomprime.** Si el panel ya está abierto, lo quita y sale. Así apagarlo es
-  instantáneo.
-- **base64url** (`-` y `_` en vez de `+` y `/`, sin `=`) para que `encodeURIComponent` no le
-  agregue nada.
+```
+Evaluating a string as JavaScript violates the following Content Security Policy directive
+because 'unsafe-eval' is not an allowed source of script
+```
 
-El compilador avisa si el marcador vuelve a pasar de 150.000 caracteres.
+El código del favorito sí corre; lo que no se puede es convertir una cadena en código. Así que
+**los marcadores se incrustan como código de verdad**, cada uno dentro de su propia función. No
+hay `eval` ni `new Function` en ninguna parte, y el compilador se cae si aparecen.
+
+### Entonces, cómo cabe
+
+Escapando **lo mínimo** en vez de usar `encodeURIComponent`, que infla la URL casi 50 %. Solo se
+escapan los caracteres que de verdad rompen una URL: `%`, `#`, `"`, `<`, `>`, `` ` `` y los
+espacios. Las comillas se minifican como simples (`quote_style: 1`) para no tener que escaparlas.
+
+### Lo que cuesta cada marcador
+
+Si vuelve a pasarse de largo, de aquí se decide qué sacar. Se mide recompilando sin cada uno:
+
+```bash
+npm run build -- --costos
+```
+
+
+| Marcador | Cuesta en la URL |
+|---|---|
+| `pausa` | +40,655 |
+| `cita` | +15,380 |
+| `expediente` | +11,993 |
+| `modelo` | +9,233 |
+
+El compilador imprime el margen que queda en cada compilación y se cae si pasa del tope.
 
 ## El código legible se perdió una vez
 
 Entre noviembre y diciembre de 2026 el panel se editó en varios chats y solo quedó el
-minificado dentro del artefacto. Se recuperó descomprimiéndolo, así que **los nombres de
+minificado dentro del artefacto. Se recuperó de ahí, así que **los nombres de
 variables de esa parte están mangleados** (`lt`, `rt`, `jt`, `ft`, `xt`…) y no hay forma de
 devolverles el nombre original.
 
@@ -67,9 +93,10 @@ original: si se vuelve a perder, se vuelve a perder de verdad.
 - Vive en un **iframe propio** para que los estilos de WhatsApp o de SDP no lo deformen. Se arma
   con el ayudante `lt` y nunca con `innerHTML`.
 - Se **vuelve a armar solo** si la página lo quita o lo deja en blanco.
-- Los marcadores sueltos se ejecutan con `(0, window.eval)(codigo)`, o sea en el contexto de la
-  página y no del panel. Antes de lanzarlos el panel **se minimiza**, porque esos marcadores
-  dibujan su propia ventana y el panel se las tapaba.
+- Los marcadores sueltos están incrustados como **funciones**, no como texto que se evalúa: en
+  WhatsApp Web, SDP y claude.ai `eval` está prohibido y el panel no abriría. Antes de lanzarlos
+  el panel **se minimiza**, porque esos marcadores dibujan su propia ventana y el panel se las
+  tapaba.
 
 ## Los marcadores sueltos
 

@@ -9,20 +9,24 @@ se trabajaron antes de que se empezara a versionar.
 ## 30 nov 2026 — El marcador vuelve a caber, y el código vuelve al repositorio
 
 - **El marcador se había roto por largo.** Con los cuatro marcadores sueltos incrustados llegó a
-  325.000 caracteres y Chrome lo cortaba al guardarlo en un favorito. Ahora lo que se instala va
-  comprimido: el navegador lo descomprime al tocarlo. Quedó en **97.000 caracteres, 70 % menos**,
-  y por debajo de la versión que ya funcionaba antes.
-- Cerrar el panel ya no descomprime nada: el cargador lo detecta y lo quita al instante.
-- Queda un **marcador de respaldo sin comprimir** en la página de instalación, por si algún
-  navegador no soporta la descompresión.
+  325.000 caracteres y Chrome lo cortaba al guardarlo en un favorito. Ahora pesa **240.677**, por
+  debajo de los 244.383 que ya abrían. Se logró escapando lo mínimo en la URL en vez de usar
+  `encodeURIComponent`, que la inflaba casi 50 %.
+- **Se descartó comprimir el marcador.** El primer arreglo fue guardarlo comprimido y
+  descomprimirlo al abrirlo: pesaba 70 % menos, pero WhatsApp Web, SDP y claude.ai prohíben
+  evaluar texto como código (`unsafe-eval`) y daba *"No se pudo abrir Atajos N1"*. Los marcadores
+  quedaron incrustados **como código**, no como texto, y el compilador ahora se cae si aparece
+  `eval` o `new Function`.
+- El compilador informa **cuánto cuesta cada marcador** en la URL, para saber qué sacar si vuelve
+  a pasarse: `pausa` +40,655, `cita` +15,380, `expediente` +11,993, `modelo` +9,233.
 - **El repositorio vuelve a ser la fuente de verdad.** Se había perdido el rastro entre chats y
   solo quedaba el minificado dentro del artefacto. Se recuperó el código y se reorganizó:
   `src/panel.js`, `src/marcadores/` (uno por marcador suelto), `build/`, `pruebas/` y `docs/`.
 - Los cuatro marcadores sueltos ya **no se pegan dentro del panel a mano**: viven en su propio
   archivo y el compilador los incrusta. Para cambiar uno se edita su archivo y se recompila.
-- Pruebas automáticas: que el cargador comprimido abra y cierre el panel, y que cada botón de
-  Tickets mande exactamente el código de su marcador.
-- Aviso en el compilador si el marcador vuelve a pasar de 150.000 caracteres.
+- Pruebas automáticas: que no haya `eval` en lo compilado, que la pestaña Tickets tenga sus 7
+  apartados sin duplicados, que cada botón **ejecute** su marcador de verdad, y que el marcador
+  quepa en el tope y coincida con el de la página de instalación.
 
 ## 28 nov 2026 — Los marcadores sueltos entran al panel
 

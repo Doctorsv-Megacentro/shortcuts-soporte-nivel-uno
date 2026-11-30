@@ -9,8 +9,8 @@ const dist = path.join(raiz, 'dist/atajos-n1.js');
 if (!fs.existsSync(dist)) { console.error('Falta dist/. Corré primero: npm run build'); process.exit(1); }
 
 const pruebas = [
-  [ 'cargador comprimido', 'tcargador.js', [] ],
-  [ 'pestaña Tickets', 'ttickets.js', [ dist ] ] ];
+  [ 'pestaña Tickets', 'ttickets.js', [ dist ] ],
+  [ 'largo del marcador', 'tlargo.js', [] ] ];
 
 let fallaron = 0;
 for (const [ nombre, archivo, args ] of pruebas) {

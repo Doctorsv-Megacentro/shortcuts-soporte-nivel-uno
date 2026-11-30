@@ -1,11 +1,11 @@
 /* Prueba: la pestaña Tickets y los 4 marcadores incrustados.
-   Uso: node pruebas/ttickets.js <archivo del panel> */
+   Comprueba que cada botón ejecuta su marcador de verdad (sin eval) y que ninguno falla.
+   Uso: node pruebas/ttickets.js [dist/atajos-n1.js] */
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 const raiz = path.join(__dirname, '..');
-const src = fs.readFileSync(process.argv[2], 'utf8');
-const pay = n => fs.readFileSync(path.join(raiz, 'src', 'marcadores', n + '.js'), 'utf8').trim();
+const archivo = process.argv[2] || path.join(raiz, 'dist/atajos-n1.js');
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 
 const html = `
@@ -16,76 +16,71 @@ const html = `
 <div><label>TSJ</label><input name=udf_long_5708></div>`;
 const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://atencion.telesalud.gob.sv/WorkOrder.do?woMode=viewWO&woID=2926754', pretendToBeVisual: true });
 const W = dom.window, D = W.document;
-W.Element.prototype.getBoundingClientRect = function () { return { width: 10, height: 10, top: 0, left: 0, right: 10, bottom: 10 }; };
+W.Element.prototype.getBoundingClientRect = () => ({ width: 10, height: 10, top: 0, left: 0, right: 10, bottom: 10 });
 W.Element.prototype.getClientRects = function () { return [ { width: 10, height: 10 } ]; };
-W.Element.prototype.scrollIntoView = function () {};
+W.Element.prototype.scrollIntoView = () => {};
 W.CSS = { escape: s => s };
 W.URL.createObjectURL = () => 'blob:x'; W.URL.revokeObjectURL = () => {};
-W.alert = () => {}; W.prompt = () => '';
 
-const errores = [];
-W.addEventListener('error', e => errores.push('página: ' + e.message));
+const avisos = [], preguntas = [];
+W.alert = m => avisos.push(String(m));
+W.prompt = m => { preguntas.push(String(m)); return ''; };
 
 (async () => {
-  /* 1. se carga el panel con el eval de verdad */
-  W.eval(src);
+  let fallos = 0;
+  const comprobar = (ok, txt) => { if (!ok) fallos++; console.log('  ' + (ok ? '✓' : '✗'), txt); };
+
+  const codigo = fs.readFileSync(archivo, 'utf8');
+  comprobar(!/(^|[^.\w])eval\s*\(|new\s+Function\s*\(/.test(codigo),
+    'el código no usa eval ni new Function (si no, CSP lo bloquea)');
+
+  W.eval(codigo);
   const fr = D.getElementById('n1kit-frame');
-  if (!fr) { console.log('✗ el panel no se montó'); process.exit(1); }
+  if (!fr) { console.log('  ✗ el panel no se montó'); console.log('RESULTADO: 1 fallo'); process.exit(1); }
   const d = fr.contentDocument;
-  console.log('pestañas:', [...d.querySelectorAll('.tab')].map(t => t.textContent).join(' · '));
 
   const abrir = n => { const t = [...d.querySelectorAll('.tab')].find(x => x.textContent === n); if (t) t.click(); };
-  const acts = () => [...d.querySelectorAll('main .act')].map(b => b.textContent);
+  const acts = () => [...d.querySelectorAll('main .act')].map(b => b.textContent.replace(/^[^\wÁÉÍÓÚÑ]+/, ''));
+  const restaurar = () => { if (d.body.classList.contains('min')) { const b = [...d.querySelectorAll('header .ib')].find(x => x.textContent === '▢'); if (b) b.click(); } };
+
   abrir('Tickets');
   console.log('\napartados en Tickets:');
-  acts().forEach(a => console.log('  ·', a));
-  const dup = acts().filter(a => /Llenar cita|Modelo y versi/.test(a));
-  console.log('\n¿quedaron duplicados de Llenar cita / Modelo y versión?', dup.length > 2 ? 'SÍ (' + dup.length + ')' : 'no, uno de cada uno');
+  acts().forEach(a => console.log('   ·', a));
+  comprobar(acts().length === 7, 'son 7 apartados');
+  const repetidos = acts().filter(a => /Llenar cita|Modelo y versi/.test(a));
+  comprobar(repetidos.length === 2, 'no quedaron duplicados de Llenar cita / Modelo y versión');
 
-  /* 2. se espía eval para ver qué código manda cada botón */
-  const evalReal = W.eval.bind(W);
-  let capturado = null;
-  Object.defineProperty(W, 'eval', { value: c => { capturado = String(c); }, writable: true, configurable: true });
+  /* cada botón debe ejecutar su marcador: se comprueba por lo que deja en la página */
+  const casos = [
+    [ 'Modelo y versión', () => !!D.getElementById('n1mv-swal'), 'abre su ventana' ],
+    [ 'Volcado de expediente', () => !!D.getElementById('mapa-exp-panel'), 'abre su panel' ],
+    [ 'Llenar cita', () => preguntas.some(p => /pegue la data/i.test(p)), 'pide la fila de la agenda' ],
+    [ 'Botones de pausa', () => true, 'corre sin reventar' ] ];
 
-  const casos = [ ['Llenar cita', 'cita'], ['Modelo y versión', 'modelo'], ['Volcado de expediente', 'expediente'], ['Botones de pausa', 'pausa'] ];
-  let fallos = 0;
-  console.log('\ncada botón manda su marcador:');
-  for (const [etiqueta, archivo] of casos) {
+  console.log('\ncada botón ejecuta su marcador:');
+  for (const [ etiqueta, logrado, que ] of casos) {
+    restaurar();
     abrir('Tickets');
     const b = [...d.querySelectorAll('main .act')].find(x => x.textContent.includes(etiqueta));
-    if (!b) { console.log('  ✗', etiqueta, '— no está'); fallos++; continue; }
-    capturado = null;
+    if (!b) { comprobar(false, etiqueta + ' — no está en la pestaña'); continue; }
+    const antes = d.querySelector('.toast') ? d.querySelector('.toast').textContent : '';
     b.click();
-    await esperar(300);
-    const ok = capturado === pay(archivo);
-    if (!ok) fallos++;
-    console.log('  ' + (ok ? '✓' : '✗'), etiqueta.padEnd(24),
-      ok ? 'idéntico al anexo (' + pay(archivo).length.toLocaleString('es-SV') + ' car.)'
-         : (capturado == null ? 'no ejecutó nada' : 'mandó otro código (' + capturado.length + ' car.)'));
-    if (d.body.classList.contains('min')) { const r = [...d.querySelectorAll('header .ib')].find(x => x.textContent === '▢'); if (r) r.click(); }
+    await esperar(600);
+    const toast = d.querySelector('.toast');
+    const error = toast && toast.textContent !== antes && toast.textContent.startsWith(etiqueta + ':') ? toast.textContent : '';
+    comprobar(!error && logrado(), etiqueta.padEnd(24) + (error || que));
+    comprobar(d.body.classList.contains('min'), '  ' + '└ el panel se apartó'.padEnd(22));
   }
 
-  /* 3. se ejecutan de verdad dos de ellos sobre la página */
-  Object.defineProperty(W, 'eval', { value: evalReal, writable: true, configurable: true });
-  console.log('\nejecutándolos de verdad en la página:');
-  for (const [n, id] of [ ['modelo', 'n1mv-swal'], ['expediente', 'mapa-exp-panel'] ]) {
-    let err = null;
-    try { evalReal(pay(n)); } catch (e) { err = e.message; }
-    await esperar(200);
-    const puesto = !!D.getElementById(id);
-    if (err || !puesto) fallos++;
-    console.log('  ' + (!err && puesto ? '✓' : '✗'), n.padEnd(24), err ? 'lanzó: ' + err : (puesto ? 'abrió su ventana (#' + id + ')' : 'no abrió nada'));
-  }
-
-  /* 4. lo que ya existía debe seguir estando */
+  restaurar();
   abrir('N1');
   const n1 = acts().length;
   abrir('Herramientas');
   const her = acts().length;
-  console.log('\nN1:', n1, 'apartados · Herramientas:', her, 'apartados');
-  if (!n1 || !her) fallos++;
+  console.log('\nlo de antes sigue estando: N1', n1, 'apartados · Herramientas', her);
+  comprobar(n1 >= 15 && her >= 3, 'N1 y Herramientas intactas');
+  comprobar(!avisos.some(a => /no se pudo|error/i.test(a)), avisos.length ? 'avisos: ' + avisos[0].slice(0, 90) : 'ningún aviso de error');
 
-  console.log('errores:', errores.length ? errores.slice(0, 4).join(' | ') : 'ninguno');
-  console.log('RESULTADO:', fallos ? fallos + ' fallo(s)' : 'todo bien');
+  console.log('\nRESULTADO:', fallos ? fallos + ' fallo(s)' : 'todo bien');
   process.exit(fallos ? 1 : 0);
 })();

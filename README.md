@@ -94,8 +94,7 @@ Genera:
 
 | Archivo | Para qué |
 |---|---|
-| `dist/atajos-n1.marcador.txt` | **el que se instala**, comprimido (~97.000 caracteres) |
-| `dist/atajos-n1-sin-comprimir.marcador.txt` | respaldo, por si un navegador no descomprime |
+| `dist/atajos-n1.marcador.txt` | **el que se instala** (~240.000 caracteres) |
 | `dist/atajos-n1.js` | el panel minificado, para depurar |
 | `instalar.html` | la página de instalación |
 
