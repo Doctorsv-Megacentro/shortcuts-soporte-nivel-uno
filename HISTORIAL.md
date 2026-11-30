@@ -6,6 +6,33 @@ se trabajaron antes de que se empezara a versionar.
 
 ---
 
+## 30 nov 2026 — El marcador vuelve a caber, y el código vuelve al repositorio
+
+- **El marcador se había roto por largo.** Con los cuatro marcadores sueltos incrustados llegó a
+  325.000 caracteres y Chrome lo cortaba al guardarlo en un favorito. Ahora lo que se instala va
+  comprimido: el navegador lo descomprime al tocarlo. Quedó en **97.000 caracteres, 70 % menos**,
+  y por debajo de la versión que ya funcionaba antes.
+- Cerrar el panel ya no descomprime nada: el cargador lo detecta y lo quita al instante.
+- Queda un **marcador de respaldo sin comprimir** en la página de instalación, por si algún
+  navegador no soporta la descompresión.
+- **El repositorio vuelve a ser la fuente de verdad.** Se había perdido el rastro entre chats y
+  solo quedaba el minificado dentro del artefacto. Se recuperó el código y se reorganizó:
+  `src/panel.js`, `src/marcadores/` (uno por marcador suelto), `build/`, `pruebas/` y `docs/`.
+- Los cuatro marcadores sueltos ya **no se pegan dentro del panel a mano**: viven en su propio
+  archivo y el compilador los incrusta. Para cambiar uno se edita su archivo y se recompila.
+- Pruebas automáticas: que el cargador comprimido abra y cierre el panel, y que cada botón de
+  Tickets mande exactamente el código de su marcador.
+- Aviso en el compilador si el marcador vuelve a pasar de 150.000 caracteres.
+
+## 28 nov 2026 — Los marcadores sueltos entran al panel
+
+- La pestaña **Tickets** incorpora los cuatro marcadores que se usaban por separado: Llenar
+  cita, Modelo y versión, Volcado de expediente y Botones de pausa.
+- Van incrustados **tal cual**, sin tocarles nada por dentro. El panel se minimiza solo y los
+  ejecuta, porque cada uno dibuja su propia ventana y el panel se las tapaba.
+- Se quitaron las versiones que el panel tenía de Llenar cita y Modelo y versión, para que no
+  quedaran duplicadas.
+
 ## v27 — Exportación compacta y panel que ya no se congela
 
 - El panel se quedaba pegado al marcar una casilla en **Exportar ticket**: cada cambio volvía a
