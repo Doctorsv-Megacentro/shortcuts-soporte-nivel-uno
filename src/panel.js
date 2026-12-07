@@ -1277,23 +1277,46 @@
       k: "a0",
       l: "Actividades",
       t: "chks",
-      show: e => 0 === e._i.tipo,
+      show: e => 0 === e._i.tipo && !e.locs.some(esTusc),
       o: [ "Verificación de equipos en los puestos", "Validación de que los médicos ingresan sin inconvenientes", "Validación de que las citas inician correctamente", "Consulta con médicos supervisores sobre posibles inconvenientes con copiloto" ],
       d: [ "Verificación de equipos en los puestos", "Validación de que los médicos ingresan sin inconvenientes", "Validación de que las citas inician correctamente", "Consulta con médicos supervisores sobre posibles inconvenientes con copiloto" ]
     }, {
       k: "a1",
       l: "Actividades",
       t: "chks",
-      show: e => 1 === e._i.tipo,
+      show: e => 1 === e._i.tipo && !e.locs.some(esTusc),
       o: [ "Ronda de monitoreo en los puestos", "Validación de que las citas se brindan correctamente", "Consulta con médicos supervisores sobre posibles inconvenientes con copiloto", "Apoyo a médicos en su puesto" ],
       d: [ "Ronda de monitoreo en los puestos", "Validación de que las citas se brindan correctamente", "Consulta con médicos supervisores sobre posibles inconvenientes con copiloto" ]
     }, {
       k: "a2",
       l: "Actividades",
       t: "chks",
-      show: e => 2 === e._i.tipo,
+      show: e => 2 === e._i.tipo && !e.locs.some(esTusc),
       o: [ "Validación de que las citas finalizan correctamente", "Consulta con médicos supervisores sobre inconvenientes durante el bloque", "Apagado y resguardo de equipos", "Verificación de que los puestos quedan en orden" ],
       d: [ "Validación de que las citas finalizan correctamente", "Consulta con médicos supervisores sobre inconvenientes durante el bloque" ]
+    }, {
+      /* CC Tuscania es call center: el apoyo es en llamadas, no en citas médicas,
+         así que lleva sus propias actividades para cada tipo de ronda. */
+      k: "b0",
+      l: "Actividades",
+      t: "chks",
+      show: e => 0 === e._i.tipo && e.locs.some(esTusc),
+      o: [ "Verificación de equipos en los puestos", "Validación de que los operadores ingresan a las plataformas sin inconvenientes", "Validación de que las llamadas se asignan y se reciben correctamente", "Consulta con supervisores en turno sobre posibles inconvenientes" ],
+      d: [ "Verificación de equipos en los puestos", "Validación de que los operadores ingresan a las plataformas sin inconvenientes", "Validación de que las llamadas se asignan y se reciben correctamente", "Consulta con supervisores en turno sobre posibles inconvenientes" ]
+    }, {
+      k: "b1",
+      l: "Actividades",
+      t: "chks",
+      show: e => 1 === e._i.tipo && e.locs.some(esTusc),
+      o: [ "Ronda de monitoreo en los puestos", "Validación de que las llamadas se atienden correctamente", "Consulta con supervisores en turno sobre posibles inconvenientes con las plataformas", "Apoyo a operadores en su puesto" ],
+      d: [ "Ronda de monitoreo en los puestos", "Validación de que las llamadas se atienden correctamente", "Consulta con supervisores en turno sobre posibles inconvenientes con las plataformas" ]
+    }, {
+      k: "b2",
+      l: "Actividades",
+      t: "chks",
+      show: e => 2 === e._i.tipo && e.locs.some(esTusc),
+      o: [ "Validación de que las llamadas en curso finalizan correctamente", "Consulta con supervisores en turno sobre inconvenientes durante el bloque", "Apagado y resguardo de equipos", "Verificación de que los puestos quedan en orden" ],
+      d: [ "Validación de que las llamadas en curso finalizan correctamente", "Consulta con supervisores en turno sobre inconvenientes durante el bloque" ]
     }, {
       k: "otras",
       l: "Otras actividades (una por línea, opcional)",
@@ -1339,7 +1362,9 @@
       show: e => e.llt2
     } ],
     g: e => {
-      const t = e._i.tipo, o = e._i.inc, a = U(e.locs) || "(telemedicina)", n = B(W(e.det).replace(/\.$/, "")) || "(detalle)", i = [ "ronda de inicio de operaciones", "ronda intermedia de monitoreo", "ronda de cierre de operaciones" ][t], s = e["a" + t].concat((e.otras || "").split("\n").map(W).filter(Boolean).map(O)), r = [ "Sin incidencias reportadas.", "Se presentó " + n + "; se solventó en el momento, sin afectación en las citas.", "Se presentó " + n + "; se reportó a soporte para que realicen las validaciones y gestiones correspondientes." ][o], l = G([ "Se realiza " + i + " en " + a + (W(e.hora) ? " (" + W(e.hora) + ")" : "") + ".", s.length ? "\nActividades realizadas:\n" + s.map(e => "- " + e).join("\n") : "", "\n" + r ]), c = [ "las citas inician correctamente", "las citas se brindan correctamente", "las citas del bloque finalizaron correctamente" ][t], d = "Se completa la " + i + " en " + a + ". " + [ "Se valida que " + c + ", sin incidencias reportadas.", "Se presentó " + n + ", que se solventó en el momento sin afectar las citas. Se valida que " + c + ".", "Se presentó " + n + " y se reportó a soporte para que realicen las validaciones y gestiones correspondientes. Se valida que " + c + "." ][o];
+      /* T: la ronda es de CC Tuscania, que apoya en llamadas y no en citas médicas,
+         así que cambian las actividades y todo lo que decía "las citas". */
+      const t = e._i.tipo, o = e._i.inc, T = e.locs.some(esTusc), a = U(e.locs) || "(telemedicina)", n = B(W(e.det).replace(/\.$/, "")) || "(detalle)", i = [ "ronda de inicio de operaciones", "ronda intermedia de monitoreo", "ronda de cierre de operaciones" ][t], s = e[(T ? "b" : "a") + t].concat((e.otras || "").split("\n").map(W).filter(Boolean).map(O)), q = T ? "la operación" : "las citas", r = [ "Sin incidencias reportadas.", "Se presentó " + n + "; se solventó en el momento, sin afectación en " + q + ".", "Se presentó " + n + "; se reportó a soporte para que realicen las validaciones y gestiones correspondientes." ][o], l = G([ "Se realiza " + i + " en " + a + (W(e.hora) ? " (" + W(e.hora) + ")" : "") + ".", s.length ? "\nActividades realizadas:\n" + s.map(e => "- " + e).join("\n") : "", "\n" + r ]), c = (T ? [ "la operación inicia correctamente", "las llamadas se atienden correctamente", "la operación cierra correctamente" ] : [ "las citas inician correctamente", "las citas se brindan correctamente", "las citas del bloque finalizaron correctamente" ])[t], d = "Se completa la " + i + " en " + a + ". " + [ "Se valida que " + c + ", sin incidencias reportadas.", "Se presentó " + n + ", que se solventó en el momento sin afectar " + q + ". Se valida que " + c + ".", "Se presentó " + n + " y se reportó a soporte para que realicen las validaciones y gestiones correspondientes. Se valida que " + c + "." ][o];
       return {
         sol: W(e.sol),
         res: O(i) + " - " + a + " - " + I(),

@@ -20,6 +20,11 @@ se trabajaron antes de que se empezara a versionar.
   - **Validar correo** — pregunta si el correo ya está registrado o en uso, con variantes cortas.
 - **La pestaña que abre depende de la página:** SDP y Assist abren en Tickets, WhatsApp Web
   abre en N1 para pedir apoyo al grupo. En otras páginas queda la última que se usó.
+- **El ticket de ronda de Tuscania ya no habla de citas médicas.** CC Tuscania es call center:
+  el apoyo es en llamadas. Al marcarla, la ronda usa sus propias actividades de inicio,
+  intermedia y cierre —operadores, llamadas, plataformas, equipos y puestos— y el comentario de
+  cierre pasa a "la operación inicia correctamente", "las llamadas se atienden correctamente" y
+  "la operación cierra correctamente". Con una telemedicina normal todo queda igual que antes.
 - **El largo se estaba midiendo mal.** Lo que cuenta es lo que *guarda* el navegador, no lo que
   escribe el compilador: al arrastrar el marcador, Chrome reescribe cada comilla simple como
   `%27` y son unas 10.000, así que la URL crece ~20.000 caracteres antes de guardarse

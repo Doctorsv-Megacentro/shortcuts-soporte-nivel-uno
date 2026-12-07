@@ -46,6 +46,10 @@ Phoenix y CC Tuscania. Tuscania redacta sus status distinto al resto de sedes, a
 usa su propia redacción cuando se elige esa sede, y en el ticket de ronda llena la
 tipificación 3 con `Tuscania`.
 
+CC Tuscania es call center: el apoyo es en **llamadas**, no en citas médicas. Por eso su ticket
+de ronda lleva sus propias actividades de inicio, intermedia y cierre (operadores, llamadas,
+plataformas) y el resumen y el comentario de cierre dejan de hablar de citas.
+
 ### Pestaña Tickets
 
 Con un ticket de SDP abierto muestra su número, TSJ y tipificaciones para copiar el

@@ -109,5 +109,37 @@ comprobar(/CC Tuscania/.test(txtSt), 'el status sale a nombre de CC Tuscania');
 comprobar(/(Sin reportes de incidencias|Se consulta con los supervisores|Se realiza ronda, se consulta|Supervisores no reportan|Se realiza ronda de monitoreo; supervisores)/.test(txtSt),
   'usa una de las redacciones de Tuscania');
 
+/* ─── 4. ticket de ronda: Tuscania apoya en llamadas, no en citas ─────────── */
+console.log('\nticket de ronda en CC Tuscania:');
+const sdp = montar('https://atencion.telesalud.gob.sv/WorkOrder.do?woMode=viewWO&woID=1');
+abrir(sdp, 'Ticket de ronda');
+
+/* marca CC Tuscania y desmarca TM1 */
+const marcar = (texto, como) => {
+  const c = [ ...sdp.querySelectorAll('main .chks label.pill') ]
+    .filter(l => l.textContent.trim() === texto).map(l => l.querySelector('input'))[0];
+  if (!c) return false;
+  if (c.checked !== como) c.click();
+  return true;
+};
+comprobar(marcar('CC Tuscania', true), 'se puede marcar CC Tuscania');
+marcar('TM1', false);
+
+const salidas = () => [ ...sdp.querySelectorAll('main textarea') ].map(t => t.value).join('\n---\n');
+for (const [ idx, etiqueta ] of [ [ 0, 'Inicio de operaciones' ], [ 1, 'Ronda intermedia' ], [ 2, 'Cierre de operaciones' ] ]) {
+  const sel = [ ...sdp.querySelectorAll('main select') ].find(x => [ ...x.options ].some(op => op.value === 'Ronda intermedia'));
+  if (sel) { sel.selectedIndex = idx; sel.dispatchEvent(new sdp.defaultView.Event('change', { bubbles: true })); }
+  const txt = salidas();
+  const citas = /\bcitas?\b/i.test(txt), llamadas = /llamada|operador|operaci\u00f3n/i.test(txt);
+  console.log('  ' + etiqueta + ': ' + (txt.match(/- [^\n]+/g) || []).slice(0, 2).join(' · ').slice(0, 110));
+  comprobar(!citas && llamadas, etiqueta + ' — habla de llamadas y no de citas');
+}
+
+/* y con una telemedicina normal sigue hablando de citas, como antes */
+marcar('CC Tuscania', false);
+marcar('TM1', true);
+const txtTM = salidas();
+comprobar(/\bcitas?\b/i.test(txtTM), 'con TM1 sigue hablando de citas (no se rompió lo de antes)');
+
 console.log('\nRESULTADO:', fallos ? fallos + ' fallo(s)' : 'todo bien');
 process.exit(fallos ? 1 : 0);
