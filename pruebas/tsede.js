@@ -85,7 +85,7 @@ const txtPwd = (() => {
 })();
 console.log('  → ' + txtPwd.replace(/\n/g, ' ⏎ '));
 comprobar(/02076171-5/.test(txtPwd), 'el DUI entra en el mensaje');
-comprobar(/contrase/i.test(txtPwd) && /(fija|permanente)/i.test(txtPwd), 'pide contraseña fija / permanente');
+comprobar(/contrase(ñ|n)a (fija|permanente)|de su ayuda con contrase/i.test(txtPwd), 'pide la contraseña con una de las redacciones del grupo');
 comprobar(/brecha digital/i.test(txtPwd), 'incluye el motivo');
 
 /* ─── 3. CC Tuscania: sede nueva y redacción propia del status ────────────── */
