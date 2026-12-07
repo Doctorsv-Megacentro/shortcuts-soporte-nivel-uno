@@ -3622,12 +3622,6 @@
     wide: 1,
     norest: 1,
     view: () => correrMarcador("expediente", "Volcado de expediente")
-  }, {
-    n: "Botones de pausa",
-    ic: "⏸️",
-    wide: 1,
-    norest: 1,
-    view: () => correrMarcador("pausa", "Botones de pausa")
   } ]), jt = [ [ "n1", "N1", me.filter(e => !e.tk) ], [ "tk", "Tickets", Dt.filter(e => !e.off) ], [ "n2", "N2", Tt ], [ "her", "Herramientas", _t ] ], tabDeLaPagina = () => {
     /* Dónde se está usando el panel decide qué pestaña abre primero: SDP y Assist se trabajan
        desde Tickets, y en WhatsApp Web lo que se hace es pedir apoyo al grupo (N1).

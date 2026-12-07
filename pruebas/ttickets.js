@@ -33,6 +33,8 @@ W.prompt = m => { preguntas.push(String(m)); return ''; };
   const codigo = fs.readFileSync(archivo, 'utf8');
   comprobar(!/(^|[^.\w])eval\s*\(|new\s+Function\s*\(/.test(codigo),
     'el código no usa eval ni new Function (si no, CSP lo bloquea)');
+  comprobar(!/Botones de pausa/.test(codigo),
+    'botones de pausa quedó fuera del panel (se usa como favorito aparte)');
 
   W.eval(codigo);
   const fr = D.getElementById('n1kit-frame');
@@ -46,7 +48,7 @@ W.prompt = m => { preguntas.push(String(m)); return ''; };
   abrir('Tickets');
   console.log('\napartados en Tickets:');
   acts().forEach(a => console.log('   ·', a));
-  comprobar(acts().length === 7, 'son 7 apartados');
+  comprobar(acts().length === 6, 'son 6 apartados');
   const repetidos = acts().filter(a => /Llenar cita|Modelo y versi/.test(a));
   comprobar(repetidos.length === 2, 'no quedaron duplicados de Llenar cita / Modelo y versión');
 
@@ -54,8 +56,7 @@ W.prompt = m => { preguntas.push(String(m)); return ''; };
   const casos = [
     [ 'Modelo y versión', () => !!D.getElementById('n1mv-swal'), 'abre su ventana' ],
     [ 'Volcado de expediente', () => !!D.getElementById('mapa-exp-panel'), 'abre su panel' ],
-    [ 'Llenar cita', () => preguntas.some(p => /pegue la data/i.test(p)), 'pide la fila de la agenda' ],
-    [ 'Botones de pausa', () => true, 'corre sin reventar' ] ];
+    [ 'Llenar cita', () => preguntas.some(p => /pegue la data/i.test(p)), 'pide la fila de la agenda' ] ];
 
   console.log('\ncada botón ejecuta su marcador:');
   for (const [ etiqueta, logrado, que ] of casos) {

@@ -35,9 +35,16 @@ mkdirSync(r('dist'), { recursive: true });
 
 /* ---------- 1. los marcadores sueltos ---------- */
 /* Cada archivo de src/marcadores/ entra tal cual, sin tocarle nada por dentro:
-   son los marcadores que ya están instalados y probados por separado. */
+   son los marcadores que ya están instalados y probados por separado.
+
+   FUERA son los que NO se incrustan y se siguen usando como favorito aparte.
+   'pausa' salió porque costaba 43.683 caracteres de los 262.144 que aguanta un
+   favorito (un 17 % del marcador completo) y solo corre en mail.google.com, que no
+   es ninguna de las páginas donde se abre el panel. Su archivo se queda acá para no
+   perderlo: si algún día hay espacio, se saca de esta lista y vuelve. */
+const FUERA = [ 'pausa' ];
 const marcadores = {};
-for (const f of readdirSync(r('src/marcadores')).filter(x => x.endsWith('.js')).sort()) {
+for (const f of readdirSync(r('src/marcadores')).filter(x => x.endsWith('.js') && !FUERA.includes(x.replace(/\.js$/, ''))).sort()) {
   let codigo = readFileSync(r('src/marcadores', f), 'utf8').trim().replace(/^javascript:/, '');
   /* si viene en forma de URL de favorito, se decodifica como lo haría el navegador */
   if (/%[0-9A-Fa-f]{2}/.test(codigo)) {
@@ -48,6 +55,7 @@ for (const f of readdirSync(r('src/marcadores')).filter(x => x.endsWith('.js')).
 }
 const nombres = Object.keys(marcadores);
 console.log('marcadores incrustados:', nombres.join(', '));
+if (FUERA.length) console.log('fuera del panel (favorito aparte):', FUERA.join(', '));
 
 /* ---------- 2. el panel ---------- */
 const fuente = readFileSync(r('src/panel.js'), 'utf8');

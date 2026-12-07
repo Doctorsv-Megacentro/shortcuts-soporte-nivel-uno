@@ -6,6 +6,30 @@ se trabajaron antes de que se empezara a versionar.
 
 ---
 
+## 6 dic 2026 — CC Tuscania, dos apoyos nuevos y la pestaña según la página
+
+- **CC Tuscania entra como sede.** Sale en el status de slot y en el ticket de ronda. Tuscania
+  redacta sus status distinto al resto, así que el panel usa **su propia mezcla de
+  redacciones** (las que usan en el grupo) cuando se elige esa sede; los estados sin redacción
+  propia caen en la general.
+- En el **ticket de ronda**, marcar CC Tuscania llena la **tipificación 3 con `Tuscania`**.
+- Dos apartados nuevos para pedir apoyo al grupo:
+  - **Contraseña permanente** — DUI, nombre opcional, usuario/usuaria, edad, motivo (brecha
+    digital, tercera edad, se le dificulta la tecnología…) y si ya bloqueó la cuenta o cuántos
+    minutos lleva con el paso a paso.
+  - **Validar correo** — pregunta si el correo ya está registrado o en uso, con variantes cortas.
+- **La pestaña que abre depende de la página:** SDP y Assist abren en Tickets, WhatsApp Web
+  abre en N1 para pedir apoyo al grupo. En otras páginas queda la última que se usó.
+- **El largo se estaba midiendo mal.** Lo que cuenta es lo que *guarda* el navegador, no lo que
+  escribe el compilador: al arrastrar el marcador, Chrome reescribe cada comilla simple como
+  `%27` y son unas 10.000, así que la URL crece ~20.000 caracteres antes de guardarse
+  (comprobado en Chromium). El tope real son **262.144 (256 KiB)**, no 244.000. Eso explica por
+  qué 240.677 abría y 325.000 no.
+- Con lo nuevo el marcador se pasaba por 5.710 caracteres, así que **"Botones de pausa" salió
+  del panel**: costaba 43.683 (un 17 % del total) y solo corre en Gmail, que no es ninguna de
+  las páginas donde se abre el panel. Se sigue usando como favorito aparte y su archivo queda
+  en el repositorio. El marcador quedó en **224.048 guardados, con 38.096 de margen**.
+
 ## 30 nov 2026 — El marcador vuelve a caber, y el código vuelve al repositorio
 
 - **El marcador se había roto por largo.** Con los cuatro marcadores sueltos incrustados llegó a

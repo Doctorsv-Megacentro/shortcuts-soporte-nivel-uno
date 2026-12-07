@@ -39,7 +39,12 @@ apartados de todas las pestañas.
 Respuestas a médicos, status de slot, apoyo de soporte, credenciales NERDS, eliminar doble
 verificación, botón de pausa por correo, pedir modelo y versión, equipo dañado o faltante,
 ticket de ronda, lluvia y filtraciones, corte de energía, visitas, localizar médico, validar
-OTP, NERDS en triage, latencia TCA/Assist y copiloto.
+OTP, validar correo, contraseña permanente, NERDS en triage, latencia TCA/Assist y copiloto.
+
+El **status de slot** y el **ticket de ronda** cubren Megacentro, TM1-3, HES, UGP Triage,
+Phoenix y CC Tuscania. Tuscania redacta sus status distinto al resto de sedes, así que el panel
+usa su propia redacción cuando se elige esa sede, y en el ticket de ronda llena la
+tipificación 3 con `Tuscania`.
 
 ### Pestaña Tickets
 
@@ -54,9 +59,8 @@ Con un ticket de SDP abierto muestra su número, TSJ y tipificaciones para copia
 | Llenar cita | Marcador suelto: pegas la fila y llena ID, especialidad, fecha y hora |
 | Modelo y versión | Marcador suelto: lo lee de Assist y lo pega en Modelo Dispositivo y Versión APP |
 | Volcado de expediente | Marcador suelto: recorre el expediente y copia sus apartados |
-| Botones de pausa | Marcador suelto: toma la solicitud del correo y arma el ticket |
 
-Los cuatro marcados como **marcador suelto** son los que ya existían por separado. Viven en
+Los tres marcados como **marcador suelto** son los que ya existían por separado. Viven en
 `src/marcadores/` y se incrustan tal cual al compilar: el panel no los modifica, solo se
 minimiza y los ejecuta. Siguen funcionando por su cuenta si los instalas aparte.
 
@@ -94,7 +98,7 @@ Genera:
 
 | Archivo | Para qué |
 |---|---|
-| `dist/atajos-n1.marcador.txt` | **el que se instala** (~240.000 caracteres) |
+| `dist/atajos-n1.marcador.txt` | **el que se instala** (~207.000 caracteres) |
 | `dist/atajos-n1.js` | el panel minificado, para depurar |
 | `instalar.html` | la página de instalación |
 

@@ -12,8 +12,8 @@ infla la URL unos **20.000 caracteres** antes de guardarla. Medido en Chromium:
 
 | | caracteres |
 |---|---|
-| lo que escribe el compilador | 247.660 |
-| lo que el navegador guarda | 267.854 |
+| lo que escribe el compilador | 206.898 |
+| lo que el navegador guarda | 224.048 |
 
 El tope es el segundo número, y son **262.144 (256 KiB)**. Eso explica lo de antes: con 240.677
 escritos (unos 261.000 guardados) abría, y con 325.000 no. El compilador ya mide el número
@@ -48,10 +48,15 @@ Si vuelve a pasarse de largo, de aquí se decide qué sacar. Se mide recompiland
 npm run build -- --costos
 ```
 
+**`pausa` ya salió del panel.** Costaba 43.683 caracteres —un 17 % del marcador completo— y
+solo corre en `mail.google.com`, que no es ninguna de las páginas donde se abre el panel. Su
+archivo sigue en `src/marcadores/` y se usa como favorito aparte; está en la lista `FUERA` de
+`build/construir.mjs`, así que para devolverlo basta sacarlo de ahí (y volver a poner su
+entrada en la pestaña Tickets).
+
 
 | Marcador | Cuesta en la URL |
 |---|---|
-| `pausa` | +40,655 |
 | `cita` | +15,380 |
 | `expediente` | +11,993 |
 | `modelo` | +9,233 |
