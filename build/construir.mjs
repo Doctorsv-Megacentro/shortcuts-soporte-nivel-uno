@@ -13,8 +13,13 @@
      dentro de una función, y no como cadenas que luego se evalúan.
 
    · EL LARGO.  Un favorito guarda el código en su URL y Chrome la corta si se pasa.
-     Con 325.000 caracteres dejó de abrir; con 244.000 funcionaba. Por eso se escapa
-     lo mínimo necesario en vez de usar encodeURIComponent, que infla la URL un 50 %. */
+     Lo que cuenta NO es el largo que escribimos: al arrastrar el marcador el navegador
+     reescribe por su cuenta cada comilla simple como %27, y eso infla la URL unos
+     20.000 caracteres (hay ~10.000 comillas). Medido en Chromium: lo que escribimos
+     + 2 por cada comilla = lo que el navegador guarda. El tope es ese número, no el
+     nuestro, y son 262.144 (256 KiB). Con 240.677 escritos (unos 261.000 guardados)
+     funcionaba; con 325.000 dejó de abrir.
+     Por eso se escapa lo mínimo en vez de usar encodeURIComponent, que infla un 50 %. */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +29,8 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const r = (...p) => join(raiz, ...p);
 const miles = n => n.toLocaleString('es-SV');
 const escHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const TOPE = 244000;   /* por encima de esto Chrome empieza a cortar la URL del favorito */
+const TOPE = 262144;   /* 256 KiB: lo que Chrome aguanta en la URL de un favorito */
+const guardado = u => u.length + 2 * (u.split("'").length - 1);   /* el navegador escapa ' como %27 */
 mkdirSync(r('dist'), { recursive: true });
 
 /* ---------- 1. los marcadores sueltos ---------- */
@@ -75,6 +81,8 @@ writeFileSync(r('instalar.html'), readFileSync(r('build/instalar.tpl.html'), 'ut
   .replace(/__BOOKMARKLET__/g, () => escHtml(url))
   .replace(/__RAW__/g, () => escHtml(url)));
 
+const real = guardado(url);
+
 /* ---------- cuánto cuesta cada marcador ---------- */
 /* Se mide de verdad: se recompila sin cada uno y se resta. Sirve para saber qué sacar si el
    marcador vuelve a pasarse de largo. Tarda, así que solo con:  npm run build -- --costos */
@@ -84,21 +92,23 @@ if (process.argv.includes('--costos')) {
     const sinEse = fuente.replace('__MARCADORES__', () =>
       '{\n' + nombres.filter(n => n !== quitar)
         .map(n => '    ' + n + ': () => {\n' + marcadores[n] + '\n    }').join(',\n') + '\n  }');
-    costos.push([ quitar, aURL(await minificar(sinEse)).length ]);
+    costos.push([ quitar, guardado(aURL(await minificar(sinEse))) ]);
   }
-  console.log('\nlo que cuesta cada marcador en la URL:');
+  console.log('\nlo que cuesta cada marcador en la URL (medido en lo que guarda el navegador):');
   for (const [ n, largoSin ] of costos.sort((a, b) => a[1] - b[1]))
-    console.log('  ' + n.padEnd(12) + '+' + miles(url.length - largoSin).padStart(8));
+    console.log('  ' + n.padEnd(12) + '+' + miles(real - largoSin).padStart(8));
 }
 
 /* ---------- resumen ---------- */
 console.log('panel minificado', miles(panel.length).padStart(9), 'caracteres');
-console.log('marcador        ', miles(url.length).padStart(9), 'caracteres de URL');
+console.log('marcador        ', miles(url.length).padStart(9), 'caracteres escritos');
+console.log('  lo que guarda  ', miles(real).padStart(9), 'caracteres (el navegador escapa las comillas)');
 console.log('instalar.html listo');
-if (url.length > TOPE) {
-  console.log('\n⚠️  El marcador pasa de ' + miles(TOPE) + ' caracteres: Chrome va a cortarlo y dejará de abrir.');
-  console.log('    Hay que quitar algo, o sacar alguno de los marcadores sueltos de src/marcadores/.');
+if (real > TOPE) {
+  console.log('\n⚠️  Pasa de ' + miles(TOPE) + ': Chrome va a cortar la URL del favorito y dejará de abrir.');
+  console.log('    Sobran ' + miles(real - TOPE) + ' caracteres. Hay que quitar algo, o sacar un marcador de src/marcadores/.');
+  console.log('    Para ver qué cuesta cada uno:  npm run build -- --costos');
   process.exitCode = 1;
 } else {
-  console.log('margen hasta el tope:', miles(TOPE - url.length), 'caracteres');
+  console.log('margen hasta el tope:', miles(TOPE - real), 'caracteres');
 }

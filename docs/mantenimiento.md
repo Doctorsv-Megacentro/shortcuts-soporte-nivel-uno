@@ -4,9 +4,20 @@ Cosas que conviene saber antes de tocar el código. Casi todas se aprendieron ro
 
 ## El marcador y su largo
 
-Un favorito guarda el código en su URL, y Chrome la corta si se pasa de largo. Con los cuatro
-marcadores sueltos incrustados, el panel llegó a **325.000 caracteres** y dejó de abrir. Con
-**244.383** sí abría. El tope del compilador es **244.000** y hoy el marcador pesa **240.677**.
+Un favorito guarda el código en su URL, y Chrome la corta si se pasa de largo.
+
+**Lo que cuenta no es el largo que escribimos.** Al arrastrar el marcador, el navegador reescribe
+por su cuenta cada comilla simple como `%27`. Como el código tiene unas 10.000 comillas, eso
+infla la URL unos **20.000 caracteres** antes de guardarla. Medido en Chromium:
+
+| | caracteres |
+|---|---|
+| lo que escribe el compilador | 247.660 |
+| lo que el navegador guarda | 267.854 |
+
+El tope es el segundo número, y son **262.144 (256 KiB)**. Eso explica lo de antes: con 240.677
+escritos (unos 261.000 guardados) abría, y con 325.000 no. El compilador ya mide el número
+correcto y se cae si pasa del tope.
 
 ### Nada de eval
 

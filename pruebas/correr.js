@@ -10,6 +10,7 @@ if (!fs.existsSync(dist)) { console.error('Falta dist/. Corré primero: npm run 
 
 const pruebas = [
   [ 'pestaña Tickets', 'ttickets.js', [ dist ] ],
+  [ 'sedes y apartados', 'tsede.js', [ dist ] ],
   [ 'largo del marcador', 'tlargo.js', [] ] ];
 
 let fallaron = 0;

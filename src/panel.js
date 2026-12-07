@@ -461,7 +461,7 @@
     })), a.download = e, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(a.href), 4e3);
   }, N = () => (new Date).toISOString().slice(0, 16).replace(/[-:T]/g, "");
   k();
-  const P = [ "Megacentro", "TM1", "TM2", "TM3", "HES", "UGP Triage", "Phoenix" ], R = () => {
+  const P = [ "Megacentro", "TM1", "TM2", "TM3", "HES", "UGP Triage", "Phoenix", "CC Tuscania" ], R = () => {
     const e = (new Date).getHours();
     return e < 12 ? "Buenos días" : e < 18 ? "Buenas tardes" : "Buenas noches";
   }, z = () => {
@@ -483,7 +483,16 @@
     "Incidencia solventada": [ [ "Se da seguimiento a {d}: ya se solventó. Los médicos supervisores confirman que las citas continúan con normalidad.", "Ya se resolvió {d}; se valida con médicos supervisores que no hubo más afectación.", "Actualización: ya se solventó {d}. Se informó a médicos supervisores y todo sigue con normalidad.", "Se cierra el seguimiento de {d}, que ya se solventó. Los médicos supervisores no reportan más inconvenientes." ], [ "Se da seguimiento a {d}: ya se solventó. Las citas continúan con normalidad.", "Ya se resolvió {d}; no hubo más afectación.", "Actualización: ya se solventó {d} y todo sigue con normalidad.", "Se cierra el seguimiento de {d}, que ya se solventó. Sin más inconvenientes." ] ],
     "Inicio de slot": [ [ "Inicia el slot: se pasa ronda y se valida con médicos supervisores que los médicos ingresaron sin inconvenientes. Las citas inician con normalidad.", "Arranca el bloque sin novedades; los médicos supervisores confirman que las citas están iniciando bien.", "Inicio de slot validado con médicos supervisores: médicos conectados y citas iniciando con normalidad.", "Se realiza ronda de inicio y se consulta con médicos supervisores; no se reportan inconvenientes al comenzar el bloque." ], [ "Inicia el slot: se pasa ronda y los médicos ingresaron sin inconvenientes. Las citas inician con normalidad.", "Arranca el bloque sin novedades; las citas están iniciando bien.", "Inicio de slot validado: médicos conectados y citas iniciando con normalidad.", "Se realiza ronda de inicio; no se reportan inconvenientes al comenzar el bloque." ] ],
     "Cierre de slot": [ [ "Se valida con médicos supervisores el cierre del slot: las citas finalizaron con normalidad, sin incidencias.", "Cerramos el slot sin incidencias; los médicos supervisores confirman que las citas terminaron bien.", "Finaliza el bloque con normalidad. Se consulta con médicos supervisores y no hubo inconvenientes.", "Ronda de cierre hecha: los médicos supervisores comentan que las citas del bloque terminaron sin novedades.", "Se cierra el slot: los médicos supervisores indican que las citas concluyeron sin inconvenientes.", "Bloque finalizado. Se valida con médicos supervisores y las citas terminaron con normalidad." ], [ "Cierre del slot: las citas finalizaron con normalidad, sin incidencias.", "Cerramos el slot sin novedades; las citas terminaron bien.", "Ronda de cierre hecha; las citas del bloque concluyeron sin incidencias.", "Finaliza el bloque con normalidad, sin incidencias reportadas.", "Se cierra el slot; las citas concluyeron sin inconvenientes.", "Bloque finalizado; las citas terminaron con normalidad." ] ]
-  }, se = Object.keys(ie), re = se.filter(e => ie[e][0][0].includes("{d}")), le = [ [ "Se realiza ronda de monitoreo y se consulta con médicos supervisores si han presentado latencia con la TCA y comentan que no; no se reportan incidencias hasta el momento. Las citas continúan con normalidad.", "Pasamos ronda y preguntamos a los médicos supervisores por latencia en la TCA; nos comentan que todo va bien, sin lentitud. Las citas siguen con normalidad.", "Se consulta con médicos supervisores si han tenido lentitud con la TCA y nos dicen que no; la plataforma responde bien y las citas fluyen con normalidad.", "Ronda de monitoreo hecha: los médicos supervisores nos confirman que la TCA va fluida, sin latencia. Seguimos pendientes.", "Validamos con médicos supervisores y no han presentado latencia con la TCA; sin incidencias por ahora y las citas siguen su curso normal.", "Se pregunta a médicos supervisores por lentitud en la TCA y nos indican que no han tenido; todo responde con normalidad y las citas avanzan sin problema.", "Sin reportes de latencia en la TCA: se valida con médicos supervisores y la plataforma responde bien." ], [ "Se realiza ronda de monitoreo y no se observa latencia en la TCA; no se reportan incidencias hasta el momento. Las citas continúan con normalidad.", "Pasamos ronda por los puestos y la TCA responde bien, sin latencia. Las citas siguen con normalidad.", "Ronda hecha: la TCA va fluida y ningún médico reporta lentitud. Seguimos pendientes.", "Sin latencia en la TCA por el momento; las citas fluyen con normalidad y seguimos monitoreando.", "Se revisa en ronda y la TCA responde con normalidad; no hay reportes de lentitud. Las citas avanzan sin problema.", "Sin reportes de latencia en la TCA por ahora; seguimos monitoreando en los puestos." ] ], ce = e => W(e).replace(/^tsj-?/i, "").replace(/\D/g, ""), de = e => "gestionando " + (W(e).replace(/\D/g, "") || "(N.º SDP)"), pe = (e, t, o, a) => {
+  }, se = Object.keys(ie), re = se.filter(e => ie[e][0][0].includes("{d}")), le = [ [ "Se realiza ronda de monitoreo y se consulta con médicos supervisores si han presentado latencia con la TCA y comentan que no; no se reportan incidencias hasta el momento. Las citas continúan con normalidad.", "Pasamos ronda y preguntamos a los médicos supervisores por latencia en la TCA; nos comentan que todo va bien, sin lentitud. Las citas siguen con normalidad.", "Se consulta con médicos supervisores si han tenido lentitud con la TCA y nos dicen que no; la plataforma responde bien y las citas fluyen con normalidad.", "Ronda de monitoreo hecha: los médicos supervisores nos confirman que la TCA va fluida, sin latencia. Seguimos pendientes.", "Validamos con médicos supervisores y no han presentado latencia con la TCA; sin incidencias por ahora y las citas siguen su curso normal.", "Se pregunta a médicos supervisores por lentitud en la TCA y nos indican que no han tenido; todo responde con normalidad y las citas avanzan sin problema.", "Sin reportes de latencia en la TCA: se valida con médicos supervisores y la plataforma responde bien." ], [ "Se realiza ronda de monitoreo y no se observa latencia en la TCA; no se reportan incidencias hasta el momento. Las citas continúan con normalidad.", "Pasamos ronda por los puestos y la TCA responde bien, sin latencia. Las citas siguen con normalidad.", "Ronda hecha: la TCA va fluida y ningún médico reporta lentitud. Seguimos pendientes.", "Sin latencia en la TCA por el momento; las citas fluyen con normalidad y seguimos monitoreando.", "Se revisa en ronda y la TCA responde con normalidad; no hay reportes de lentitud. Las citas avanzan sin problema.", "Sin reportes de latencia en la TCA por ahora; seguimos monitoreando en los puestos." ] ], esTusc = e => /tuscania/i.test(e || ""), tu = {
+    /* CC Tuscania redacta sus status distinto al resto de sedes: esta es la mezcla de las
+       formas que usan en el grupo. Mismo orden que ie: [con supervisores, sin ellos].
+       Los estados que no están acá caen en la redacción general de ie. */
+    "Sin incidencias": [ [ "Sin reportes de incidencias por parte de supervisores; el flujo de la operación continúa desarrollándose con normalidad.", "Se consulta con los supervisores y de momento no se presentan incidencias; todo está en normalidad.", "Se realiza ronda, se consulta con los supervisores e informan que no hay incidencias.", "Se realiza ronda, se consulta con los supervisores e informan que no hay incidencias, y de momento no se presenta ningún tipo de inconveniente.", "Se consulta con supervisores en turno y no reportan ningún inconveniente por el momento; la operación continúa con normalidad.", "Se realiza ronda de monitoreo; supervisores en turno no reportan incidencias hasta el momento.", "Supervisores no reportan incidencias hasta el momento; la operación se desarrolla con normalidad.", "Sin reportes de incidencias en turno; el flujo de la operación continúa con normalidad." ], [ "Sin reportes de incidencias hasta el momento; la operación se desarrolla con normalidad.", "Sin reportes de incidencias; el flujo de la operación continúa con normalidad.", "No se reportan inconvenientes hasta el momento; la operación continúa con normalidad.", "Sin reportes de incidencias con plataformas en uso; la operación continúa con normalidad.", "Hasta el momento no se reportan inconvenientes; la operación continúa desarrollándose con normalidad.", "Se realiza la ronda correspondiente y no se reportan incidencias de momento.", "Sin reportes de incidencias hasta el momento; el flujo de la operación se desarrolla con normalidad." ] ],
+    "Incidencias menores solventadas": [ [ "Se realizó ronda de monitoreo; supervisores y agentes ya no presentan inconvenientes, el detalle quedó solventado.", "Se consulta con supervisores: el inconveniente ya se solventó y la operación continúa con normalidad.", "Se presentaron detalles menores que ya quedaron solventados; supervisores confirman que la operación sigue con normalidad." ], [ "Se presentaron detalles menores que ya quedaron solventados; la operación continúa con normalidad.", "El inconveniente reportado ya se restableció y actualmente la operación funciona con normalidad.", "Se validó con operadores y ya les está cargando correctamente." ] ],
+    "Con incidencia": [ [ "Supervisores en turno reportan {d}; se realizará ronda.", "Se consulta con supervisores y reportan {d}; nos encontramos dando seguimiento.", "Se reporta {d}; se está recolectando evidencia y damos seguimiento." ], [ "Se reporta {d}; nos encontramos recolectando evidencia.", "Agentes reportan {d}; estamos validando.", "Se reporta {d}; seguimos dando seguimiento." ] ],
+    "Inicio de slot": [ [ "Inicia el bloque; se consulta con supervisores en turno y no se reportan incidencias.", "Da inicio el bloque con normalidad; supervisores no reportan inconvenientes." ], [ "Da inicio el bloque; la operación arranca con normalidad, sin reportes de incidencias.", "Inicia el bloque con normalidad, sin inconvenientes hasta el momento." ] ],
+    "Cierre de slot": [ [ "Finaliza el bloque; se consulta con supervisores y no se reportaron incidencias.", "Cierra el bloque con normalidad; supervisores confirman que no hubo inconvenientes." ], [ "Finaliza el bloque con normalidad, sin incidencias que reportar.", "Cierra el bloque sin inconvenientes; la operación se desarrolló con normalidad." ] ]
+  }, ce = e => W(e).replace(/^tsj-?/i, "").replace(/\D/g, ""), de = e => "gestionando " + (W(e).replace(/\D/g, "") || "(N.º SDP)"), pe = (e, t, o, a) => {
     const n = ce(t) || "(TSJ)";
     return [ "SDP# " + (W(e).replace(/\D/g, "") || "(N.º SDP)") + " ||[TSJ-" + n + "](https://telemedicina-sv.atlassian.net/servicedesk/customer/portal/40/TSJ-" + n + ")" ].concat([ W(o), W(a) ].filter(Boolean)).join(" || ");
   }, pe2 = (e, t, o, a, n) => [ "SDP " + (W(e).replace(/\D/g, "") || "(N.º SDP)"), "TSJ-" + (ce(t) || "(TSJ)") ].concat([ W(o), W(a), W(n) ].filter(Boolean)).join(" || "), N1CITA = async N1D => {
@@ -959,7 +968,7 @@
       d: 1
     } ],
     g: e => {
-      const t = W(e.det), o = B(t.replace(/\.$/, "")) || "(detalle)", a = re.includes(e.est), n = ie[e.est][e.sup ? 0 : 1], i = e._pick("st" + e._i.est + (e.sup ? "s" : "n"), n).replace("{d}", o);
+      const t = W(e.det), o = B(t.replace(/\.$/, "")) || "(detalle)", a = re.includes(e.est), T = esTusc(e.ubic) && tu[e.est], n = (T || ie[e.est])[e.sup ? 0 : 1], i = e._pick((T ? "tu" : "st") + e._i.est + (e.sup ? "s" : "n"), n).replace("{d}", o);
       return "Status " + e.ubic + " | Slot " + W(e.slot) + ":\n" + i + (!a && t ? " " + H(t) : "");
     }
   }, {
@@ -1255,7 +1264,7 @@
       k: "locs",
       l: "Telemedicina(s)",
       t: "chks",
-      o: [ "TM1", "TM2", "TM3", "HES", "Megacentro", "Phoenix" ],
+      o: [ "TM1", "TM2", "TM3", "HES", "Megacentro", "Phoenix", "CC Tuscania" ],
       d: [ "TM1" ],
       mem: 1,
       req: 1
@@ -1324,9 +1333,9 @@
       show: e => e.llt2
     }, {
       k: "t3",
-      l: "Tipificación 3 (vacío = según la telemedicina marcada)",
+      l: "Tipificación 3 (vacío = según la sede marcada)",
       t: "txt",
-      ph: "Automático: Telemedicina 1, 2 o 3",
+      ph: "Automático: Telemedicina 1, 2 o 3, o Tuscania",
       show: e => e.llt2
     } ],
     g: e => {
@@ -1429,6 +1438,69 @@
       const t = (o = e.nums, (o || "").split(/[\n,;]+/).map(e => e.trim()).filter(Boolean)).map(V);
       var o;
       return "Me apoyan validando si " + (t.length > 1 ? "los siguientes números reciben" : "el siguiente número recibe") + " códigos OTP, por favor:\n" + (t.join("\n") || "(número)");
+    }
+  }, {
+    n: "Contraseña permanente",
+    ic: "🔑",
+    sal: 1,
+    vary: 1,
+    f: [ {
+      k: "nom",
+      l: "Nombre completo (opcional)",
+      t: "txt",
+      ph: "Ej. ELSI DEL CARMEN MEDRANO REYES"
+    }, {
+      k: "dui",
+      l: "DUI",
+      t: "txt",
+      ph: "02076171-5",
+      req: 1
+    }, {
+      k: "gen",
+      l: "Es",
+      t: "sel",
+      o: [ "usuario", "usuaria" ]
+    }, {
+      k: "edad",
+      l: "Edad (opcional)",
+      t: "txt",
+      ph: "Ej. 63"
+    }, {
+      k: "mot",
+      l: "Motivo",
+      t: "sel",
+      o: [ "que presenta brecha digital", "que presenta brecha tecnológica", "de la tercera edad con brecha tecnológica", "a quien se le dificulta la tecnología", "con problemas para actualizar su contraseña", "con condición especial" ]
+    }, {
+      k: "extra",
+      l: "Agregar",
+      t: "sel",
+      o: [ "(nada)", "y ya bloqueó su cuenta", "y llevan rato intentando con paso a paso" ]
+    }, {
+      k: "min",
+      l: "Minutos intentando",
+      t: "txt",
+      ph: "Ej. 22",
+      show: e => 2 === e._i.extra
+    } ],
+    g: e => {
+      const t = W(e.dui).replace(/\D/g, ""), o = 9 === t.length ? t.slice(0, 8) + "-" + t.slice(8) : W(e.dui), a = Q([ e.gen + (W(e.edad) ? " del " + W(e.edad).replace(/\D/g, "") : ""), e.mot, 2 === e._i.extra ? "y llevan " + (W(e.min).replace(/\D/g, "") || "?") + " min intentando con paso a paso" : 1 === e._i.extra ? "y ya bloqueó su cuenta" : "" ]), n = W(e.nom).toUpperCase();
+      return e._pick("cp", [ "Me apoyan por favor con contraseña fija para " + a, "Me apoyan con contraseña permanente, " + a, "Me ayudan por favor con una contraseña fija para " + a, "De su ayuda con contraseña, " + a ]) + ":\n\n" + G([ n ? "NOMBRE: " + n : "", "DUI: " + (o || "(DUI)") ]);
+    }
+  }, {
+    n: "Validar correo",
+    ic: "📧",
+    sal: 1,
+    vary: 1,
+    f: [ {
+      k: "cor",
+      l: "Correo(s), uno por línea",
+      t: "area",
+      ph: "aguiregabriela372@gmail.com",
+      req: 1
+    } ],
+    g: e => {
+      const t = (e.cor || "").split(/[\n,;\s]+/).map(W).filter(Boolean);
+      return t.length > 1 ? e._pick("vcn", [ "Me apoyan validando si los siguientes correos se encuentran en uso, por favor:", "Me ayudan validando si los siguientes correos ya se encuentran registrados, por favor:" ]) + "\n" + t.join("\n") : e._pick("vc1", [ "Me ayudan validando si el correo " + (t[0] || "(correo)") + " ya se encuentra registrado, por favor", "Me apoyan validando si el correo " + (t[0] || "(correo)") + " se encuentra en uso, por favor", "Me apoyan validando si el correo " + (t[0] || "(correo)") + " ya está registrado, por favor" ]);
     }
   }, {
     n: "NERDS en triage",
@@ -3556,7 +3628,13 @@
     wide: 1,
     norest: 1,
     view: () => correrMarcador("pausa", "Botones de pausa")
-  } ]), jt = [ [ "n1", "N1", me.filter(e => !e.tk) ], [ "tk", "Tickets", Dt.filter(e => !e.off) ], [ "n2", "N2", Tt ], [ "her", "Herramientas", _t ] ];
+  } ]), jt = [ [ "n1", "N1", me.filter(e => !e.tk) ], [ "tk", "Tickets", Dt.filter(e => !e.off) ], [ "n2", "N2", Tt ], [ "her", "Herramientas", _t ] ], tabDeLaPagina = () => {
+    /* Dónde se está usando el panel decide qué pestaña abre primero: SDP y Assist se trabajan
+       desde Tickets, y en WhatsApp Web lo que se hace es pedir apoyo al grupo (N1).
+       En cualquier otra página no se decide nada y queda la última pestaña usada. */
+    const e = location.hostname;
+    return /(^|\.)whatsapp\.com$/i.test(e) ? "n1" : /(^|\.)telesalud\.gob\.sv$/i.test(e) || /assist/i.test(e) || /\/WorkOrder\.do/i.test(location.pathname) ? "tk" : null;
+  };
   /* Marcadores sueltos de Ado, incrustados tal cual como él los tiene instalados.
      No se les toca nada por dentro: el panel solo se aparta y los ejecuta en la página. */
   /* Los marcadores sueltos se incrustan al compilar desde src/marcadores/.
@@ -3887,7 +3965,7 @@
                 e.outs.forEach(([e]) => {
                   a[e] = d[e].value;
                 });
-                const n = (t.locs.find(e => /^TM\d/.test(e)) || "").replace("TM", "Telemedicina "), i = await Ie(a, t.llt2 ? [ t.t1, t.t2, W(t.t3) || n ] : []);
+                const n = (t.locs.find(e => /^TM\d/.test(e)) || "").replace("TM", "Telemedicina ") || (t.locs.some(esTusc) ? "Tuscania" : ""), i = await Ie(a, t.llt2 ? [ t.t1, t.t2, W(t.t3) || n ] : []);
                 rt(o, ...i.map(e => lt("div", {
                   cls: "✓" === e[0] ? "ok" : "bad"
                 }, e))), ft(i.some(e => "✗" === e[0]) ? "Llenado con avisos" : "Campos llenados en SDP");
@@ -4300,7 +4378,8 @@
       At) try {
         return void Lt(At);
       } catch (e) {}
-      Nt();
+      const tabPagina = tabDeLaPagina();
+      tabPagina && (i.tab = tabPagina), Nt();
     }
   };
   et.addEventListener("load", () => {
