@@ -6,6 +6,22 @@ se trabajaron antes de que se empezara a versionar.
 
 ---
 
+## 14 dic 2026 — Phoenix por nivel
+
+- El status de slot ya no trata a Phoenix como una sola sede. Se suman **Phoenix Nivel 8**,
+  **Phoenix Nivel 9** y **Phoenix Área CC**, cada una con su propia redacción sacada de cómo las
+  mandan al grupo:
+  - **Nivel 8** sale en dos párrafos, el de las citas y el del área de CC, que es como lo
+    reportan siempre.
+  - **Nivel 9** habla de educación, tercerías e incidencias, dispensas y call center DoctorSV;
+    nunca de citas.
+  - **Área CC** es para cuando solo se reporta esa área, sin la parte de las citas.
+- `Phoenix` a secas se queda igual, con la redacción general.
+- Las pruebas de redacción por sede dejaron de listar frases concretas: la rotación de variantes
+  acababa sacando una que no estaba en la lista y la prueba fallaba sola cada tantas corridas.
+  Ahora comprueban la propiedad que importa (que Tuscania y el Nivel 9 no hablen de citas, que
+  el Nivel 8 mencione las dos áreas), que no se rompe al agregar variantes.
+
 ## 6 dic 2026 — CC Tuscania, dos apoyos nuevos y la pestaña según la página
 
 - **CC Tuscania entra como sede.** Sale en el status de slot y en el ticket de ronda. Tuscania

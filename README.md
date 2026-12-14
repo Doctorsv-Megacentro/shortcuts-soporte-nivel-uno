@@ -41,10 +41,19 @@ verificación, botón de pausa por correo, pedir modelo y versión, equipo daña
 ticket de ronda, lluvia y filtraciones, corte de energía, visitas, localizar médico, validar
 OTP, validar correo, contraseña permanente, NERDS en triage, latencia TCA/Assist y copiloto.
 
-El **status de slot** y el **ticket de ronda** cubren Megacentro, TM1-3, HES, UGP Triage,
-Phoenix y CC Tuscania. Tuscania redacta sus status distinto al resto de sedes, así que el panel
-usa su propia redacción cuando se elige esa sede, y en el ticket de ronda llena la
-tipificación 3 con `Tuscania`.
+El **status de slot** cubre Megacentro, TM1-3, HES, UGP Triage, Phoenix, **Phoenix Nivel 8**,
+**Phoenix Nivel 9**, **Phoenix Área CC** y **CC Tuscania**. Cuatro de ellas no redactan como el
+resto y el panel usa su propia redacción al elegirlas:
+
+| Sede | Qué reporta |
+|---|---|
+| Phoenix Nivel 8 | las citas **y** el área de CC, en dos párrafos, como lo mandan al grupo |
+| Phoenix Nivel 9 | educación, tercerías e incidencias, dispensas y call center DoctorSV; sin citas |
+| Phoenix Área CC | solo el área de call center |
+| CC Tuscania | la operación y las llamadas; sin citas |
+
+`Phoenix` a secas sigue con la redacción general. El **ticket de ronda** cubre las mismas sedes
+menos los niveles, y marcar CC Tuscania llena la tipificación 3 con `Tuscania`.
 
 CC Tuscania es call center: el apoyo es en **llamadas**, no en citas médicas. Por eso su ticket
 de ronda lleva sus propias actividades de inicio, intermedia y cierre (operadores, llamadas,

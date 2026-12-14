@@ -106,8 +106,33 @@ if (sel) {
 }
 console.log('  → ' + txtSt.replace(/\n/g, ' ⏎ '));
 comprobar(/CC Tuscania/.test(txtSt), 'el status sale a nombre de CC Tuscania');
-comprobar(/(Sin reportes de incidencias|Se consulta con los supervisores|Se realiza ronda, se consulta|Supervisores no reportan|Se realiza ronda de monitoreo; supervisores)/.test(txtSt),
-  'usa una de las redacciones de Tuscania');
+comprobar(!/\bcitas?\b|m\u00e9dic/i.test(txtSt) && /incidencia|operaci\u00f3n|supervisor/i.test(txtSt),
+  'usa la redacción de Tuscania (no habla de citas ni de médicos)');
+
+/* ─── 3b. Phoenix: cada nivel con su propia redacción ─────────────────────── */
+console.log('\nPhoenix por nivel:');
+const statusDe = sede => {
+  const d = montar('https://web.whatsapp.com/');
+  abrir(d, 'Status de slot');
+  const sel = [ ...d.querySelectorAll('main select') ].find(x => [ ...x.options ].some(o => o.value === sede));
+  if (!sel) return null;
+  sel.value = sede;
+  sel.dispatchEvent(new d.defaultView.Event('change', { bubbles: true }));
+  return (d.querySelector('textarea.pv') || {}).value || '';
+};
+const phx = [
+  [ 'Phoenix Nivel 8', t => /cita|médic/i.test(t) && /\bCC\b|call center/i.test(t), 'habla de las citas y del área de CC' ],
+  [ 'Phoenix Nivel 9', t => !/\bcitas?\b/i.test(t) && /tercer|educaci|piso 9|operaci/i.test(t), 'habla de las áreas del piso 9, no de citas' ],
+  [ 'Phoenix Área CC', t => !/\bcitas?\b/i.test(t) && /\bCC\b|call center/i.test(t), 'habla solo del área de CC' ] ];
+for (const [ sede, ok, que ] of phx) {
+  const txt = statusDe(sede);
+  if (txt === null) { comprobar(false, sede + ' — no está en la lista de sedes'); continue; }
+  console.log('  → ' + txt.replace(/\n+/g, ' ⏎ ').slice(0, 150));
+  comprobar(txt.includes(sede) && ok(txt), sede + ' — ' + que);
+}
+const plano = statusDe('Phoenix');
+comprobar(!!plano && !/\bCC\b|call center|tercer|piso 9/i.test(plano),
+  'Phoenix a secas sigue con la redacción general (no se rompió lo de antes)');
 
 /* ─── 4. ticket de ronda: Tuscania apoya en llamadas, no en citas ─────────── */
 console.log('\nticket de ronda en CC Tuscania:');
